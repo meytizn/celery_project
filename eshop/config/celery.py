@@ -55,32 +55,32 @@ app.autodiscover_tasks()
 # rabbit tasks
 
 @app.task(queue='tasks')
-def task_1 ():
+def send_message (mobile,message):
     time.sleep(3)
-    return
+    return f'sms sent to phone number {mobile} and the message was : {message}'
  
-@app.task(queue='tasks')
-def task_2 ():
-    time.sleep(3)
-    return
+# @app.task(queue='tasks')
+# def task_2 ():
+#     time.sleep(3)
+#     return
  
-@app.task(queue='tasks')
-def task_3 ():
-    time.sleep(3)
-    return
+# @app.task(queue='tasks')
+# def task_3 ():
+#     time.sleep(3)
+#     return
  
-@app.task(queue='tasks')
-def task_4 ():
-    time.sleep(3)
-    return
+# @app.task(queue='tasks')
+# def task_4 ():
+#     time.sleep(3)
+#     return
 
 
-def handle_tasks():
-    task_2.apply_async(priority=2)
-    task_4.apply_async(priority=4)
-    task_1.apply_async(priority=1)
-    task_3.apply_async(priority=3)
-    task_2.apply_async(priority=2)
-    task_4.apply_async(priority=4)
-    task_1.apply_async(priority=1)
-    task_3.apply_async(priority=3)
+# def handle_tasks():
+#     task_2.apply_async(priority=2)
+#     task_4.apply_async(priority=4)
+#     task_1.apply_async(priority=1)
+#     task_3.apply_async(priority=3)
+#     task_2.apply_async(priority=2)
+#     task_4.apply_async(priority=4)
+#     task_1.apply_async(priority=1)
+#     task_3.apply_async(priority=3)
