@@ -59,6 +59,14 @@ def send_message (mobile,message):
     time.sleep(3)
     return f'sms sent to phone number {mobile} and the message was : {message}'
  
+
+@app.task(queue='tasks')
+def send_sms_to_user():
+    time.sleep(6)
+    print('sms sent to user')
+
+
+
 # @app.task(queue='tasks')
 # def task_2 ():
 #     time.sleep(3)
