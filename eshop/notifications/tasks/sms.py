@@ -1,6 +1,6 @@
 from celery import shared_task
 from config.celery import app
-from celery import group
+from celery import group , chain
 
 # retry algoritem and app decoreator
 @app_task(queue='tasks',autoretry_for=(ConnectionError,),default_retry_delay=5,retry_kwargs={'max_retries':5})
@@ -41,7 +41,7 @@ def handel_tasks(result):
 
 
 
-def run_tasks():
+def run_tasks_group():
     task_group=group(send_sms_welcome_to_user.s(number)for number in phone_number)
     result_group=task_group.apply_async()
     result_group.get(disable_sync_subtasks=False,propagate=False)
@@ -52,3 +52,28 @@ def run_tasks():
 
 
 # the end of handeling error in group
+
+
+
+
+
+
+# handeling error in chain
+
+@app.task(queue='tasks')
+def custom_sum(num1,num2):
+    return num1+num2
+
+@app.task(queue='tasks')
+def power(num):
+    if num==5 :
+        raised ValueError('value can not be 5')
+    return num**2
+
+def run_tasks_chain():
+    task_chain=group(custom_sum.s(2,3),power.s())
+    task_chain_result=task_chain.apply_async()
+    task_chain_result.get()
+
+
+    # the end of handeling error in chain
