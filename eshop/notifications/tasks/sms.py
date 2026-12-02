@@ -27,13 +27,24 @@ def send_sms_welcome_to_user(phone_number:str):
 
 
 
+#crearing dead_letter task
+@app.task(queue='dead_letter')
+def handel_error_in_dead_letter_queue(*args,**kwargs):
+    print("error has been handled by dead_letter queue")
+    raise
+
+
+
+
+
 def handel_tasks(result):
 
     if result.successful():
         print(f'task completed:{result.get()}')
 
     elif result.faild()and isinstance(result.result,ValueError):
-        print(f'task faild:{result.result}')
+        # print(f'task faild:{result.result}')
+        handel_error_in_dead_letter_queue.apply_async(args=('this is data ','another data'))
     
     elif result.status=='REVOKED':
         print(f'task was REVOKED:{result.id}')
