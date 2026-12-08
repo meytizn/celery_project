@@ -36,7 +36,7 @@ services:
     build: 
       context: ./eshop
       dockerfile: Dockerfile
-    command: celery --app=config.celery:app worker -l INFO -Q tasks,dead_letter
+    command: celery --app=config.celery:app worker -l INFO -Q tasks,dead_letter -E
     volumes:
       - ./eshop:/app
 
