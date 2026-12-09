@@ -2,6 +2,7 @@ from config.celery import app
 from celery.signals import task_failure
 import sys
 from datetime import timedelta
+from celery.schedules import crontab
 
 app.conf.beat_schedule={
     
@@ -12,7 +13,7 @@ app.conf.beat_schedule={
 
     'task_2':{
         'task':'notifications.tasks.schedule_tasks.task_2',
-        'schedule':timedelta(seconds=10)
+        'schedule':crontab(minute='*/1',hour='*',day_of_month='*',day_of_week='*',month_of_year='*'),
     },
 
 }
